@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "outDir": "./dist",
+    "module": "ESNext",
+    "target": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "declaration": true,
+    "jsx": "react-jsx",
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "UI/**/*.ts",
+    "UI/**/*.tsx",
+    "Hooks/**/*.ts",
+    "Types/**/*.ts",
+    "Errors/**/*.tsx",
+    "Styles/**/*.css",
+    "global.d.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}
