@@ -50,6 +50,6 @@ export default [
       postcss({ modules: true }),
       dts({ respectExternal: true }),
     ],
-    external: ['react', 'react-dom', /^react-icons/, /^react-easy-crop/, /\.css$/],
+    external: ['react', 'react-dom', /^react-icons/, /^react-cropper/, /^cropperjs/, /\.css$/],
   },
 ];

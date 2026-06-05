@@ -91,8 +91,6 @@ export function useCamera({
   const [videoReady, setVideoReady] = useState<boolean>(false);
   const [cameraLoading, setCameraLoading] = useState<boolean>(false);
 
-  const [cropCompleteArea, setCropCompleteArea] = useState<CropArea | null>(null);
-
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -276,11 +274,10 @@ export function useCamera({
 
   const cancelCrop = () => {
     setCameraView("captured");
-    setCropCompleteArea(null);
   };
 
-  const applyCrop = async () => {
-    if (!capturedImage || !cropCompleteArea) return;
+  const applyCrop = async (cropArea: CropArea) => {
+    if (!capturedImage) return;
 
     try {
       const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -294,7 +291,7 @@ export function useCamera({
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Could not get canvas context");
 
-      const { x, y, width, height } = cropCompleteArea;
+      const { x, y, width, height } = cropArea;
       canvas.width = width;
       canvas.height = height;
       ctx.drawImage(img, x, y, width, height, 0, 0, width, height);
@@ -320,7 +317,6 @@ export function useCamera({
       setCameraView("none");
       setCapturedImage(null);
       capturedBlobRef.current = null;
-      setCropCompleteArea(null);
 
       setStatus("uploading");
       await onFileSelect(compressedFile);
@@ -351,7 +347,6 @@ export function useCamera({
     canvasRef,
     cameraInputRef,
     torchSupported,
-    cropCompleteArea,
     handleCameraClick,
     cancelCamera,
     toggleCamera,
@@ -361,6 +356,5 @@ export function useCamera({
     confirmPhoto,
     cancelCrop,
     applyCrop,
-    setCropCompleteArea,
   };
 }

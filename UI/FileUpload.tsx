@@ -367,7 +367,6 @@ const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
           onConfirm={camera.confirmPhoto}
           onCropCancel={camera.cancelCrop}
           onApplyCrop={camera.applyCrop}
-          onCropComplete={camera.setCropCompleteArea}
         />
       </React.Suspense>
     );

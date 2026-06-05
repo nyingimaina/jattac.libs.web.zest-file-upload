@@ -1,7 +1,8 @@
-import React, { useState, useCallback } from "react";
-import Cropper from "react-easy-crop";
+import React, { useState, useRef } from "react";
+import Cropper from "react-cropper";
+import type { ReactCropperElement } from "react-cropper";
+import "cropperjs/dist/cropper.css";
 import type { CameraView, CropArea, FileUploadLabels } from "../Types/types";
-import type { Area } from "react-easy-crop";
 import styles from "../Styles/FileUpload.module.css";
 import { MdCameraAlt } from "react-icons/md";
 
@@ -31,8 +32,7 @@ interface CameraCaptureProps {
   onRetake: () => void;
   onConfirm: () => void;
   onCropCancel: () => void;
-  onApplyCrop: () => void;
-  onCropComplete: (area: CropArea) => void;
+  onApplyCrop: (cropArea: CropArea) => void;
 }
 
 const CameraCapture: React.FC<CameraCaptureProps> = ({
@@ -55,11 +55,10 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({
   onConfirm,
   onCropCancel,
   onApplyCrop,
-  onCropComplete,
 }) => {
   const [showFlash, setShowFlash] = useState(false);
-  const [crop, setCrop] = useState({ x: 0, y: 0 });
-  const [zoom] = useState(1);
+  const [zoomLevel, setZoomLevel] = useState(0.5);
+  const cropperRef = useRef<ReactCropperElement>(null);
 
   const handleCapture = () => {
     setShowFlash(true);
@@ -67,17 +66,18 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({
     onCapture();
   };
 
-  const handleCropComplete = useCallback(
-    (_: Area, croppedAreaPixels: Area) => {
-      onCropComplete({
-        x: croppedAreaPixels.x,
-        y: croppedAreaPixels.y,
-        width: croppedAreaPixels.width,
-        height: croppedAreaPixels.height,
-      });
-    },
-    [onCropComplete],
-  );
+  const handleApplyCrop = () => {
+    const cropper = cropperRef.current?.cropper;
+    if (!cropper) return;
+    const { x, y, width, height } = cropper.getData(true);
+    onApplyCrop({ x, y, width, height });
+  };
+
+  const handleZoomChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const v = parseFloat(e.target.value);
+    setZoomLevel(v);
+    cropperRef.current?.cropper.zoomTo(1 + v * 2);
+  };
 
   if (cameraView === "none") return null;
 
@@ -87,13 +87,50 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({
         <label className={styles.label}>{labels.cropTitle}</label>
         <div className={styles.cropContainer}>
           <Cropper
-            image={capturedImage}
-            crop={crop}
-            zoom={zoom}
-            aspect={undefined}
-            onCropChange={setCrop}
-            onCropComplete={handleCropComplete}
+            ref={cropperRef}
+            src={capturedImage}
+            style={{ height: "100%", width: "100%" }}
+            viewMode={1}
+            dragMode="move"
+            autoCropArea={0.85}
+            guides={true}
+            cropBoxMovable={true}
+            cropBoxResizable={true}
+            zoomable={true}
+            zoomOnTouch={true}
+            zoomOnWheel={true}
+            wheelZoomRatio={0.1}
+            toggleDragModeOnDblclick={false}
+            background={false}
           />
+        </div>
+        <div className={styles.zoomSlider}>
+          <button
+            type="button"
+            className={styles.zoomBtn}
+            onClick={() => cropperRef.current?.cropper.zoom(-0.1)}
+            aria-label="Zoom out"
+          >
+            −
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.01}
+            value={zoomLevel}
+            onChange={handleZoomChange}
+            className={styles.zoomRange}
+            aria-label="Zoom level"
+          />
+          <button
+            type="button"
+            className={styles.zoomBtn}
+            onClick={() => cropperRef.current?.cropper.zoom(0.1)}
+            aria-label="Zoom in"
+          >
+            +
+          </button>
         </div>
         <div className={styles.capturedActions}>
           <button
@@ -107,7 +144,7 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({
           <button
             type="button"
             className={styles.confirmBtn}
-            onClick={onApplyCrop}
+            onClick={handleApplyCrop}
           >
             {icons.confirm}
             <span>{labels.cropSave}</span>

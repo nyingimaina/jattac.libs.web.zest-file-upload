@@ -1,6 +1,6 @@
 {
   "name": "jattac.libs.web.zest-file-upload",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A production-ready React file upload component with drag-drop, camera capture, image crop, compression, progress tracking, and mobile-optimised UI. CSS is auto-injected — no separate import required.",
   "main": "dist/index.cjs.js",
   "module": "dist/index.esm.js",
@@ -35,7 +35,8 @@
     "react-icons": "^5.0.1"
   },
   "dependencies": {
-    "react-easy-crop": "^5.0.0"
+    "cropperjs": "^1.6.2",
+    "react-cropper": "^2.3.3"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^25.0.7",
