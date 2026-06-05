@@ -83,13 +83,13 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({
 
   if (cameraView === "crop" && capturedImage) {
     return (
-      <>
+      <div className={styles.cropWrapper}>
         <label className={styles.label}>{labels.cropTitle}</label>
         <div className={styles.cropContainer}>
           <Cropper
             ref={cropperRef}
             src={capturedImage}
-            style={{ height: "100%", width: "100%" }}
+            style={{ height: 420, width: "100%" }}
             viewMode={1}
             dragMode="move"
             autoCropArea={0.85}
@@ -132,7 +132,7 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({
             +
           </button>
         </div>
-        <div className={styles.capturedActions}>
+        <div className={styles.cropActionsBar}>
           <button
             type="button"
             className={styles.retakeBtn}
@@ -153,7 +153,7 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({
         {cameraError && (
           <div className={styles.cameraError}>{cameraError}</div>
         )}
-      </>
+      </div>
     );
   }
 

@@ -32,7 +32,7 @@ export default [
       commonjs(),
       typescript({ tsconfig: './tsconfig.json' }),
       postcss({
-        modules: true,
+        modules: { globalModulePaths: [/node_modules/] },
         extract: false,
         inject: true,
       }),

@@ -448,6 +448,21 @@
   animation: loadingPulse 1.5s ease-in-out infinite;
 }
 
+/* Crop view — full-column flex wrapper */
+.cropWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Normal-flow action buttons for the crop view */
+.cropActionsBar {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 14px 16px 4px;
+}
+
 /* Crop container for react-cropper (Cropper.js) */
 .cropContainer {
   position: relative;
